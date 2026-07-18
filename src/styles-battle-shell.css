@@ -1,0 +1,3 @@
+.app-shell:has(.battle-page) .bottom-nav{display:none}
+.app-shell:has(.battle-levels-page) .bottom-nav{display:none}
+.app-shell:has(.battle-roster-page) .bottom-nav{display:none}

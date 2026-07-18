@@ -1,0 +1,21 @@
+.rarity.super-rare{background:linear-gradient(135deg,#f7e28d,#b7ff5a 52%,#75efd3);color:#10372d;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 18px rgba(183,255,90,.35)}
+.atlas-card .card-image header em.super-rare{background:linear-gradient(135deg,#ffe889,#b7ff5a,#75efd3);color:#10372d}
+.collection-card.unlocked.super-rare,.collection-card.locked.super-rare{box-shadow:inset 0 0 0 1px #b7ff5a,0 14px 34px rgba(117,239,211,.22)}
+.atlas-card.locked .card-image{background:#26362f}
+.atlas-card.locked .card-image img{filter:blur(10px) grayscale(.75) brightness(.65);opacity:.78;transform:scale(1.08);transition:filter .75s ease,opacity .75s ease,transform .75s ease}
+.atlas-card.unlocked .card-image img{filter:none;opacity:1;transform:none;transition:filter .75s ease,opacity .75s ease,transform .75s ease}
+.atlas-card.is-revealing{animation:atlasUnlockCard .95s cubic-bezier(.2,.8,.2,1) both}
+.atlas-card.is-revealing .card-image img{animation:atlasUnlockImage .9s cubic-bezier(.2,.8,.2,1) both}
+.atlas-card.is-revealing .found-stamp{animation:atlasStampIn .55s .35s ease-out both}
+.atlas-card.locked .silhouette{inset:auto 10px 10px;background:rgba(6,31,26,.62);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px;color:#f2f8f2;backdrop-filter:blur(12px)}
+.atlas-card.locked .silhouette svg{width:22px;height:22px;color:#dff47b}.atlas-card.locked .card-info h3{color:#12372f}.atlas-card.locked .card-info footer span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.card-front.super-rare{animation:rareCardPulse 2.2s ease-in-out infinite;border-color:#dff47b;box-shadow:0 0 0 1px rgba(255,255,255,.32),0 0 45px rgba(183,255,90,.52),0 24px 80px rgba(117,239,211,.24)}
+.task-card.unknown{border-style:dashed;background:rgba(255,255,245,.58)}.task-card.unknown .task-rank{background:#e4eadf;color:#174936}.task-card.unknown .task-copy em{background:#efe8c8;color:#5f5528}.task-warning{min-height:auto;align-items:flex-start;text-align:left;margin-bottom:12px}
+.game-success.is-super-rare{background:radial-gradient(circle at 50% 24%,rgba(183,255,90,.28),transparent 28%),linear-gradient(transparent 3%,rgba(3,24,20,.2) 26%,rgba(3,24,20,.98) 70%)}
+.game-success.is-super-rare .success-burst{background:linear-gradient(135deg,#fff3a6,#b7ff5a,#75efd3);box-shadow:0 0 0 18px rgba(183,255,90,.12),0 0 82px rgba(183,255,90,.9)}
+.super-rare-ring{position:absolute;top:16%;width:300px;height:300px;border-radius:50%;pointer-events:none;animation:rareOrbit 7s linear infinite}.super-rare-ring i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(223,244,123,.28)}.super-rare-ring i:nth-child(2){transform:rotate(60deg) scaleX(.74)}.super-rare-ring i:nth-child(3){transform:rotate(120deg) scaleX(.74)}
+@keyframes atlasUnlockCard{0%{opacity:.55;transform:translateY(8px) scale(.97)}65%{opacity:1;transform:translateY(-4px) scale(1.02)}100%{opacity:1;transform:none}}
+@keyframes atlasUnlockImage{0%{filter:blur(10px) grayscale(.75) brightness(.65);opacity:.55;transform:scale(1.14)}100%{filter:none;opacity:1;transform:scale(1)}}
+@keyframes atlasStampIn{0%{opacity:0;transform:translateY(5px) scale(.8)}100%{opacity:1;transform:none}}
+@keyframes rareCardPulse{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.015)}}@keyframes rareOrbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.card-front.super-rare,.super-rare-ring{animation:none}}

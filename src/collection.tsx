@@ -1,0 +1,15 @@
+import {type CSSProperties} from 'react';
+import {BadgeCheck,ChevronRight,Database,FlipHorizontal2,Leaf,Sparkles,Waves,X} from 'lucide-react';
+import {type Species} from './data';
+import {rarityClass} from './views';
+import {SpeciesImage} from './species-image';
+
+export function CardReveal({item,flipped,onFlip,onClose,onCollect,collected}:{item:Species;flipped:boolean;onFlip:()=>void;onClose:()=>void;onCollect:()=>void;collected:boolean}){
+ return <div className="modal-backdrop"><div className="reveal-modal"><button className="modal-close" onClick={onClose}><X/></button><div className="unlock-title"><span><Sparkles size={14}/>NEW DISCOVERY</span><h2>{collected?'生态卡片详情':'发现新物种！'}</h2></div><button className={`flip-card ${flipped?'is-flipped':''}`} onClick={onFlip} aria-label="翻转生态卡片"><div className="flip-inner"><div className={`card-face card-front ${rarityClass[item.rarity]}`} style={{'--card-accent':item.color} as CSSProperties}><SpeciesImage item={item} alt={item.name}/><span className="card-texture"/><div className="card-frame"><header><b>{item.no}</b><span>{item.rarity}</span></header><footer><small>{item.type} · 深圳湿地图鉴</small><h3>{item.name}</h3><i>{item.latin}</i><p>{item.tagline}</p></footer></div></div><CardBack item={item}/></div></button><button className="flip-hint" onClick={onFlip}><FlipHorizontal2 size={16}/>{flipped?'翻回卡面':'翻转卡片，看看它的故事'}</button><button className="primary wide" onClick={onCollect}>{collected?'返回我的图鉴':'收入图鉴 · +350'}<ChevronRight size={18}/></button></div></div>
+}
+function CardBack({item}:{item:Species}){return <div className="card-face card-back"><header><span><Leaf size={16}/>一分钟认识它</span><b>{item.no}</b></header><h3>{item.name}</h3><div className="fact-block"><span>它住在哪里？</span><p>{item.habitat}</p></div><div className="fact-block"><span>它从哪里来？</span><p>{item.route}</p></div><div className="fact-highlight"><Waves size={21}/><p><b>红树林为什么重要？</b>{item.importance}</p></div><small>Mudflat Go! · SHENZHEN</small></div>}
+
+export function AdminPanel({score,collected,onClose}:{score:number;collected:number;onClose:()=>void}){
+ return <div className="modal-backdrop admin-backdrop"><aside className="admin-panel"><button className="modal-close" onClick={onClose}><X/></button><span className="eyebrow"><Database size={14}/>演示数据同步</span><h2>湿地探索数据舱</h2><p>用户获得乐趣，景区获得参与数据，政府获得生态教育成果。</p><div className="admin-kpis"><div><span>今日探索</span><b>1,284</b><em>+18.6%</em></div><div><span>卡片解锁</span><b>3,917</b><em>+24.2%</em></div><div><span>你的积分</span><b>{score}</b><em>实时同步</em></div><div><span>你的图鉴</span><b>{collected}/30</b><em>完成率 {Math.round(collected/30*100)}%</em></div></div><div className="bar-chart"><Bar name="福田红树林" width="92%" value="428"/><Bar name="深圳湾公园" width="76%" value="352"/><Bar name="西湾红树林" width="48%" value="219"/><Bar name="坝光银叶树" width="34%" value="156"/></div><div className="admin-note"><BadgeCheck size={18}/><p><b>路演演示状态正常</b><small>地图、AI 捕捉、图鉴和数据面板均使用本地状态，无网络也可完成核心闭环。</small></p></div></aside></div>
+}
+function Bar({name,width,value}:{name:string;width:string;value:string}){return <div><span>{name}</span><i style={{width}}/><b>{value}</b></div>}

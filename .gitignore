@@ -1,0 +1,10 @@
+.vercel
+node_modules
+dist
+output
+.playwright-cli
+*.tsbuildinfo
+mudflat-camera-preview.png
+.env*
+!.env.example
+.DS_Store
